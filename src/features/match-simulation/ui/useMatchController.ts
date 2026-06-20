@@ -12,6 +12,17 @@ const SPEED_DELAY: Record<MatchSpeed, number> = {
   fast: 150,
 };
 
+function createDisplayState(state: MatchState): MatchState {
+  return {
+    ...state,
+    homeStats: { ...state.homeStats },
+    awayStats: { ...state.awayStats },
+    homeEnergy: { ...state.homeEnergy },
+    awayEnergy: { ...state.awayEnergy },
+    events: [...state.events],
+  };
+}
+
 export function useMatchController() {
   const sessionRef = useRef<MatchSession | null>(null);
   const [state, setState] = useState<MatchState | null>(null);
@@ -26,7 +37,7 @@ export function useMatchController() {
     }
 
     const nextState = session.processNextMinute();
-    setState(nextState);
+    setState(createDisplayState(nextState));
 
     if (nextState.isFinished) {
       setStatus("finished");
@@ -45,7 +56,7 @@ export function useMatchController() {
 
   const startMatch = useCallback((homeTeam: Team, awayTeam: Team, seed: number) => {
     sessionRef.current = new MatchSession(homeTeam, awayTeam, seed);
-    setState(sessionRef.current.getState());
+    setState(createDisplayState(sessionRef.current.getState()));
     setStatus("running");
   }, []);
 
@@ -59,7 +70,7 @@ export function useMatchController() {
       return;
     }
 
-    setState(session.simulateInstant());
+    setState(createDisplayState(session.simulateInstant()));
     setStatus("finished");
   }, []);
 
