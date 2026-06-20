@@ -20,15 +20,26 @@ function createEnergyMap(
   );
 }
 
+function createMatchTeamSnapshot(team: Team): Team {
+  return {
+    ...team,
+    tactic: { ...team.tactic },
+    players: team.players.map((player) => ({ ...player })),
+  };
+}
+
 export function createInitialMatchState(
   homeTeam: Team,
   awayTeam: Team,
 ): MatchState {
+  const homeTeamSnapshot = createMatchTeamSnapshot(homeTeam);
+  const awayTeamSnapshot = createMatchTeamSnapshot(awayTeam);
+
   return {
     minute: 0,
 
-    homeTeam,
-    awayTeam,
+    homeTeam: homeTeamSnapshot,
+    awayTeam: awayTeamSnapshot,
 
     homeScore: 0,
     awayScore: 0,
@@ -36,8 +47,8 @@ export function createInitialMatchState(
     homeStats: createEmptyStats(),
     awayStats: createEmptyStats(),
 
-    homeEnergy: createEnergyMap(homeTeam),
-    awayEnergy: createEnergyMap(awayTeam),
+    homeEnergy: createEnergyMap(homeTeamSnapshot),
+    awayEnergy: createEnergyMap(awayTeamSnapshot),
 
     events: [],
 

@@ -160,6 +160,17 @@ describe("match engine regression invariants", () => {
     expect(phoenixUnited).toEqual(originalAwayTeam);
   });
 
+  it("creates isolated team snapshots for match state", () => {
+    const state = createInitialMatchState(garudaFC, phoenixUnited);
+
+    expect(state.homeTeam).not.toBe(garudaFC);
+    expect(state.awayTeam).not.toBe(phoenixUnited);
+    expect(state.homeTeam.tactic).not.toBe(garudaFC.tactic);
+    expect(state.awayTeam.tactic).not.toBe(phoenixUnited.tactic);
+    expect(state.homeTeam.players[0]).not.toBe(garudaFC.players[0]);
+    expect(state.awayTeam.players[0]).not.toBe(phoenixUnited.players[0]);
+  });
+
   it("matches full simulation when processing one minute at a time", () => {
     const seed = 54_321;
     const initialState = createInitialMatchState(garudaFC, phoenixUnited);
