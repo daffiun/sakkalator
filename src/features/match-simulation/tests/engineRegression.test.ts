@@ -2,7 +2,10 @@ import { describe, expect, it } from "vitest";
 import { garudaFC, phoenixUnited } from "../data/teams";
 import type { Tactic } from "../domain/Tactic";
 import type { Team } from "../domain/Team";
+import { createInitialMatchState } from "../engine/createInitialMatchState";
 import { calculateMatchDiagnostics } from "../engine/matchDiagnostics";
+import { MatchEngine } from "../engine/MatchEngine";
+import { RandomGenerator } from "../engine/RandomGenerator";
 import { simulateMatch } from "../engine/simulateMatch";
 
 const SERIES_MATCHES = 200;
@@ -145,6 +148,30 @@ describe("match engine regression invariants", () => {
     const secondResult = simulateMatch(garudaFC, phoenixUnited, 98_765);
 
     expect(secondResult).toEqual(firstResult);
+  });
+
+  it("does not mutate source teams during simulation", () => {
+    const originalHomeTeam = structuredClone(garudaFC);
+    const originalAwayTeam = structuredClone(phoenixUnited);
+
+    simulateMatch(garudaFC, phoenixUnited, 12_345);
+
+    expect(garudaFC).toEqual(originalHomeTeam);
+    expect(phoenixUnited).toEqual(originalAwayTeam);
+  });
+
+  it("matches full simulation when processing one minute at a time", () => {
+    const seed = 54_321;
+    const initialState = createInitialMatchState(garudaFC, phoenixUnited);
+    const engine = new MatchEngine(initialState, new RandomGenerator(seed));
+
+    while (!engine.processNextMinute().isFinished) {
+      // The match engine advances exactly one minute for each call.
+    }
+
+    expect(engine.processNextMinute()).toEqual(
+      simulateMatch(garudaFC, phoenixUnited, seed),
+    );
   });
 });
 
