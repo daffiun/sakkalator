@@ -122,6 +122,17 @@ button.primary {
   margin: 8px 0;
 }
 
+.pitch-wrap { display:grid; gap:8px; }
+.pitch-heading { display:flex; justify-content:space-between; color:var(--text-h); font-weight:700; }
+.pitch { position:relative; min-height:590px; overflow:hidden; border:5px solid #e8f4e7; border-radius:18px; background:repeating-linear-gradient(0deg,#3aa65b 0 42px,#329953 42px 84px); }
+.pitch::before { content:""; position:absolute; inset:14px; border:2px solid rgba(255,255,255,.82); }
+.halfway { position:absolute; z-index:1; top:50%; left:14px; right:14px; border-top:2px solid white; }
+.circle { position:absolute; z-index:1; top:50%; left:50%; width:110px; height:110px; border:2px solid white; border-radius:50%; transform:translate(-50%,-50%); }
+.pitch-player { position:absolute; z-index:2; display:grid; justify-items:center; gap:3px; width:78px; transform:translate(-50%,-50%); color:#fff; font-size:10px; text-align:center; text-shadow:0 1px 2px #174323; }
+.pitch-player span { display:grid; place-items:center; width:34px; height:34px; border:2px solid #fff; border-radius:50%; font-size:9px; font-weight:800; }
+.pitch-player strong { max-width:78px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.home-player span { background:#173e90; } .away-player span { background:#b43131; }
+
 @media (max-width: 640px) {
   .setup-grid,
   .stats {
@@ -133,4 +144,17 @@ button.primary {
     justify-items: center;
     width: 100%;
   }
+}
+
+/* Stadium match layout: international pitch ratio 105:68. */
+@media (min-width: 821px) {
+  .app-shell { width:100%; max-width:none; margin:0; padding:0; }
+  .panel.match { min-height:100svh; padding:18px; border:0; border-radius:0; box-shadow:none; grid-template-columns:minmax(0,1fr) 320px; grid-template-rows:auto minmax(0,1fr) auto; gap:14px; }
+  .match > .eyebrow { grid-column:1; grid-row:1; }
+  .match > .scoreboard { grid-column:1; grid-row:1; align-self:end; }
+  .match > .pitch-wrap { grid-column:1; grid-row:2; }
+  .match > .controls,.match > .result { grid-column:1; grid-row:3; }
+  .match > .stats { grid-column:2; grid-row:1 / span 2; align-content:start; }
+  .match > .timeline { grid-column:2; grid-row:3; max-height:38svh; overflow:auto; }
+  .pitch { min-height:0; aspect-ratio:105 / 68; }
 }
