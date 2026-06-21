@@ -7,6 +7,7 @@ import {
   resolveAttack,
 } from "./attackResolver";
 import { updateFatigue } from "./fatigueEngine";
+import { applyMatchCommands } from "./matchCommands";
 import { RandomGenerator } from "./RandomGenerator";
 import {
   averagePlayerEnergy,
@@ -170,6 +171,7 @@ export function processMinute(
   }
 
   state.minute += 1;
+  applyMatchCommands(state);
 
   const homePossessionChance =
     calculateHomePossessionChance(state);

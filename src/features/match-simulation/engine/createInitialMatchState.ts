@@ -51,6 +51,7 @@ export function createInitialMatchState(
     awayEnergy: createEnergyMap(awayTeamSnapshot),
 
     events: [],
+    commands: [],
 
     isFinished: false,
   };

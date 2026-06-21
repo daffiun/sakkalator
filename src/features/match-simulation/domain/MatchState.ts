@@ -1,4 +1,5 @@
 import type { MatchEvent } from './MatchEvent';
+import type { MatchCommand } from "./MatchCommand";
 import type { Team } from "./Team";
 
 export interface MatchStats {
@@ -26,6 +27,7 @@ export interface MatchState {
   awayEnergy: Record<string, number>;
 
   events: MatchEvent[];
+  commands: MatchCommand[];
 
   isFinished: boolean;
 }

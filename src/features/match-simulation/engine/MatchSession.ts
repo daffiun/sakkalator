@@ -1,4 +1,5 @@
 import type { MatchState } from "../domain/MatchState";
+import type { MatchCommand } from "../domain/MatchCommand";
 import type { Team } from "../domain/Team";
 import { createInitialMatchState } from "./createInitialMatchState";
 import { MatchEngine } from "./MatchEngine";
@@ -13,7 +14,7 @@ export class MatchSession {
   }
 
   getState(): MatchState {
-    return this.engine.processNextMinute();
+    return this.engine.getState();
   }
 
   processNextMinute(): MatchState {
@@ -22,5 +23,9 @@ export class MatchSession {
 
   simulateInstant(): MatchState {
     return this.engine.simulateFullMatch();
+  }
+
+  scheduleCommand(command: MatchCommand): void {
+    this.engine.scheduleCommand(command);
   }
 }

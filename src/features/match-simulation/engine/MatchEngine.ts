@@ -1,4 +1,6 @@
 import type { MatchState } from "../domain/MatchState";
+import type { MatchCommand } from "../domain/MatchCommand";
+import { scheduleMatchCommand } from "./matchCommands";
 import { processMinute } from "./processMinute";
 import { RandomGenerator } from "./RandomGenerator";
 
@@ -22,6 +24,14 @@ export class MatchEngine {
     );
 
     return this.state;
+  }
+
+  getState(): MatchState {
+    return this.state;
+  }
+
+  scheduleCommand(command: MatchCommand): void {
+    scheduleMatchCommand(this.state, command);
   }
 
   simulateFullMatch(): MatchState {
